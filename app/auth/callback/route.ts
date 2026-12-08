@@ -16,10 +16,18 @@ export async function GET(request: Request) {
       ? rawNext
       : "/";
 
-  // Behind Vercel's proxy, build the redirect from the forwarded host.
+  // Behind Vercel's proxy, build the redirect from the forwarded host — but only
+  // trust it if it's one of our own hosts, so a spoofed Host header can't turn
+  // the post-login redirect into an off-site redirect. Otherwise fall back to
+  // the request's own origin.
   const forwardedHost = request.headers.get("x-forwarded-host");
   const isLocal = process.env.NODE_ENV === "development";
-  const base = isLocal || !forwardedHost ? origin : `https://${forwardedHost}`;
+  const hostAllowed =
+    !!forwardedHost &&
+    (forwardedHost === process.env.NEXT_PUBLIC_SITE_HOST ||
+      forwardedHost === new URL(origin).host ||
+      /^warehouse-portal[a-z0-9-]*\.vercel\.app$/.test(forwardedHost));
+  const base = isLocal || !hostAllowed ? origin : `https://${forwardedHost}`;
 
   if (!AUTH_ENABLED) return NextResponse.redirect(`${base}/`);
 

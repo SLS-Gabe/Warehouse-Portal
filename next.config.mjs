@@ -35,6 +35,10 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The app uses plain <img>, never next/image, so turn the optimizer off
+  // entirely. This neutralizes the /_next/image advisories (AVIF/SVG RCE and
+  // cache-exhaustion DoS) without any effect on the app.
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

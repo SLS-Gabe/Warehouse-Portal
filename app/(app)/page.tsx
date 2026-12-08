@@ -50,9 +50,9 @@ export default function Home() {
       </div>
 
       <div className="mt-6 rounded-card border border-border bg-surface p-5 text-[13px] text-text-muted shadow-card">
-        <span className="font-semibold text-text">Preview build.</span> This is the foundation only —
-        login isn&apos;t enforced yet, and the dashboard pages are placeholders until Phase 2 wires
-        them to live data.
+        <span className="font-semibold text-text">Access is limited to @sidelineswap.com.</span> The
+        Warehouse pages (Shipping, Receiving, Processing) are wired to live data; remaining pages
+        land over the coming phases.
       </div>
     </div>
   );
