@@ -1,4 +1,5 @@
 import type { QaMessage } from "@/lib/warehouseQa";
+import { safeUrl } from "@/lib/safeUrl";
 
 function when(iso: string): string {
   const d = new Date(iso);
@@ -41,16 +42,20 @@ export default function Thread({ messages }: { messages: QaMessage[] }) {
             <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-text">{m.body}</p>
             {m.photos && m.photos.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-2">
-                {m.photos.map((src, j) => (
-                  <a key={j} href={src} target="_blank" rel="noopener noreferrer">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt="attachment"
-                      className="h-16 w-16 rounded-md border border-border object-cover"
-                    />
-                  </a>
-                ))}
+                {m.photos.map((src, j) => {
+                  const url = safeUrl(src);
+                  if (!url) return null;
+                  return (
+                    <a key={j} href={url} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={url}
+                        alt="attachment"
+                        className="h-16 w-16 rounded-md border border-border object-cover"
+                      />
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>

@@ -5,6 +5,7 @@ import {
   QaApiError,
 } from "@/lib/warehouseQa";
 import { laneForIssueType, LANE_LABELS } from "@/lib/lanes";
+import { safeUrl } from "@/lib/safeUrl";
 import StatusBar from "@/components/question/StatusBar";
 import Thread from "@/components/question/Thread";
 import AnswerForm from "@/components/question/AnswerForm";
@@ -86,9 +87,9 @@ export default async function QuestionPage({ params }: { params: { id: string } 
       {/* The question text */}
       <div className="mb-4 rounded-card border border-border bg-surface p-4 shadow-card">
         <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-text">{q.question}</p>
-        {q.label_url && (
+        {safeUrl(q.label_url) && (
           <a
-            href={q.label_url}
+            href={safeUrl(q.label_url)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-green-dark hover:underline"

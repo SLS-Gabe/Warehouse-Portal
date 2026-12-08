@@ -8,7 +8,13 @@ import { AUTH_ENABLED, ALLOWED_EMAIL_DOMAIN } from "@/lib/supabase/config";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  // Only allow a rooted, local path — never "//host", "/\host" or an absolute
+  // URL — so ?next= can't be used as an open redirect.
+  const rawNext = searchParams.get("next") ?? "/";
+  const next =
+    rawNext.startsWith("/") && !rawNext.startsWith("//") && !rawNext.startsWith("/\\")
+      ? rawNext
+      : "/";
 
   // Behind Vercel's proxy, build the redirect from the forwarded host.
   const forwardedHost = request.headers.get("x-forwarded-host");
