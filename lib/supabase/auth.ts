@@ -31,7 +31,7 @@ export async function requireUser(): Promise<AuthedUser> {
     return { email: `dev@${ALLOWED_EMAIL_DOMAIN}`, name: "Dev" }; // local only
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -17,6 +17,7 @@ function titleFor(slug: string[]): string {
     .join(" ");
 }
 
-export default function CatchAll({ params }: { params: { slug: string[] } }) {
-  return <Placeholder title={titleFor(params.slug)} />;
+export default async function CatchAll({ params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
+  return <Placeholder title={titleFor(slug)} />;
 }

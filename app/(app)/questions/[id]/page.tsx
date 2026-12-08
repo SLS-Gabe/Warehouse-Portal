@@ -20,10 +20,11 @@ const STATUS_LABEL: Record<string, string> = {
   archived: "Archived",
 };
 
-export default async function QuestionPage({ params }: { params: { id: string } }) {
+export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   let q;
   try {
-    q = await getQuestion(params.id);
+    q = await getQuestion(id);
   } catch (err) {
     const msg =
       err instanceof QaNotConfiguredError

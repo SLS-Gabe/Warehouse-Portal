@@ -4,8 +4,9 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config";
 
 // Server-side Supabase client, bound to the request cookies.
 // Only call this when AUTH_ENABLED is true.
-export function createClient() {
-  const cookieStore = cookies();
+// cookies() is async in Next 15+, so this is async too — await it at call sites.
+export async function createClient() {
+  const cookieStore = await cookies();
 
   return createServerClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, {
     cookies: {

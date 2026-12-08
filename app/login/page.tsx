@@ -5,12 +5,13 @@ const ERRORS: Record<string, string> = {
   auth: "Sign-in didn't complete. Please try again.",
 };
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: { error?: string };
+  searchParams: Promise<{ error?: string }>;
 }) {
-  const error = searchParams?.error ? ERRORS[searchParams.error] ?? "Sign-in failed." : null;
+  const { error: errorCode } = await searchParams;
+  const error = errorCode ? ERRORS[errorCode] ?? "Sign-in failed." : null;
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
